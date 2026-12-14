@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds a font in fonts/ from each hand-drawn source in src/*.glyphs, and checks it.
 
-    python3 build.py                            build and check every font
+    python3 build.py                            build and check every font, and draw
+                                                specimen.png, a line of each
     python3 build.py --compare <file> <dir>     also compare each with the Apple font it is an
                                                 homage to, read from <file> (the originals are
                                                 not kept in this repository), and draw the two
@@ -116,6 +117,25 @@ TEXTS = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "0123456789
          "Happy New Year", "The quick brown fox jumps over the lazy dog", "Happy Birthday, Grandma! 1984"]
 
 
+PICTURES = {"Nile", "Bayou"}
+
+
+def specimen(fonts):
+    """Draws specimen.png: a line of text in each letter font, then each picture font's name in
+    Windy above its first thirteen pictures."""
+    label = fonts["Windy"]
+    lines = []
+    for name in sorted(fonts, key=lambda n: (n in PICTURES, n)):
+        f = fonts[name]
+        if name in PICTURES:
+            lines.append(line(label["glyphs"], name, label["height"], label["space"]))
+            text = "abcdefghijklm"
+        else:
+            text = name + ": The quick brown fox"
+        lines.append(line(f["glyphs"], text, f["height"], f["space"]))
+    png(os.path.join(HERE, "specimen.png"), lines)
+
+
 def build(source, apple_file, compare_dir):
     head, glyphs = read_source(source)
     height, space = int(head["height"]), int(head["space"])
@@ -126,7 +146,7 @@ def build(source, apple_file, compare_dir):
     json.dump([font], open(out, "w"))
     print(f"wrote {out}: {len(glyphs)} glyphs, all {height} rows high")
     if compare_dir is None:
-        return
+        return font
 
     apple = next(f for f in json.load(open(apple_file)) if f["name"] == head["homage"])["glyphs"]
     scores = sorted(((likeness(glyphs[c], apple[c]), c) for c in WANTED if c in apple and apple[c][0]), reverse=True)
@@ -138,14 +158,19 @@ def build(source, apple_file, compare_dir):
     target = os.path.join(compare_dir, head["font"].lower().replace(" ", "-") + ".png")
     png(target, [l for t in TEXTS for l in (line(apple, t, height, space), line(glyphs, t, height, space))])
     print("  drew", target, "(Apple's line above the homage's, for each text)")
+    return font
 
 
 def main():
     apple_file = compare_dir = None
     if "--compare" in sys.argv:
         apple_file, compare_dir = sys.argv[sys.argv.index("--compare") + 1:][:2]
+    fonts = {}
     for source in sorted(glob.glob(os.path.join(HERE, "src", "*.glyphs"))):
-        build(source, apple_file, compare_dir)
+        font = build(source, apple_file, compare_dir)
+        fonts[font["name"]] = font
+    specimen(fonts)
+    print("drew", os.path.join(HERE, "specimen.png"))
 
 
 main()
