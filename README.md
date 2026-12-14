@@ -1,4 +1,4 @@
-# Homage fonts
+# Retro Mac pixel fonts
 
 Thirteen bitmap fonts, each an homage to one of the fonts Apple shipped with the original
 Macintosh in 1984. Every glyph was drawn by hand, a pixel at a time. No font data was copied
