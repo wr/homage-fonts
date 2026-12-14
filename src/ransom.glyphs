@@ -1,5 +1,5 @@
 # Ransom: a ransom-note bitmap font, 20 rows high, baseline under row 15.
-# An homage to the "San Francisco" font Apple shipped in 1984: every glyph redrawn by hand.
+# An homage to the "San Francisco" font Apple shipped in 1984.
 #
 # glyph <character> <width>
 # <row> <pixels>            one row, "#" ink and "." paper

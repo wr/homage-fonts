@@ -1,5 +1,5 @@
 # Thames: a blackletter display font, 20 rows high, baseline under row 16.
-# An homage to the "London" font Apple shipped in 1984, redrawn by hand.
+# An homage to the "London" font Apple shipped in 1984.
 #
 # glyph <character> <width>
 # <row> <pixels>            one row, "#" ink and "." paper

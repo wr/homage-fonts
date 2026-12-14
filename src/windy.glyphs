@@ -1,5 +1,5 @@
 # Windy: a system-style bitmap font, 13 rows high, baseline under row 9.
-# An homage to the "Chicago" font Apple shipped in 1984, redrawn by hand.
+# An homage to the "Chicago" font Apple shipped in 1984.
 #
 # glyph <character> <width>
 # <row> <pixels>            one row, "#" ink and "." paper

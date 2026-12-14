@@ -1,5 +1,5 @@
 # Sunset: a handwriting bitmap font, 27 rows high, baseline under row 20.
-# An homage to the "Los Angeles" font Apple shipped in 1984, redrawn by hand.
+# An homage to the "Los Angeles" font Apple shipped in 1984.
 #
 # glyph <character> <width>
 # <row> <pixels>            one row, "#" ink and "." paper

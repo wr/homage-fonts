@@ -1,8 +1,7 @@
 # Retro Mac pixel fonts
 
 Thirteen bitmap fonts, each an homage to one of the fonts Apple shipped with the original
-Macintosh in 1984. Every glyph was drawn by hand, a pixel at a time. No font data was copied
-from Apple's files.
+Macintosh in 1984. No font data was copied from Apple's files.
 
 <img src="specimen.png" alt="A line of text in each letter font, and the first thirteen pictures of Bayou and Nile" width="740">
 

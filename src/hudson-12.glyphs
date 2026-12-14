@@ -1,5 +1,5 @@
 # Hudson 12: a small serif text font, 14 rows high, baseline under row 10.
-# An homage to the 12-point "New York" font Apple shipped in 1984, redrawn by hand.
+# An homage to the 12-point "New York" font Apple shipped in 1984.
 #
 # glyph <character> <width>
 # <row> <pixels>            one row, "#" ink and "." paper

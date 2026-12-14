@@ -1,5 +1,5 @@
 # Attica: a slab-serif display font, 21 rows high, baseline under row 16.
-# An homage to the "Athens" font Apple shipped in 1984, redrawn by hand.
+# An homage to the "Athens" font Apple shipped in 1984.
 #
 # glyph <character> <width>
 # <row> <pixels>            one row, "#" ink and "." paper
