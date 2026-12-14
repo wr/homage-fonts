@@ -1,5 +1,5 @@
 # Hudson: a serif text font at display size, 25 rows high, baseline under row 19.
-# An homage to the 24-point "New York" font Apple shipped in 1984, redrawn by hand.
+# An homage to the 24-point "New York" font Apple shipped in 1984.
 #
 # glyph <character> <width>
 # <row> <pixels>            one row, "#" ink and "." paper

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Builds a font in fonts/ from each hand-drawn source in src/*.glyphs, and checks it.
+"""Builds a font in fonts/ from each source in src/*.glyphs, and checks it.
 
     python3 build.py                            build and check every font, and draw
-                                                specimen.png, a line of each
+                                                specimen.png, a line of each, and
+                                                social-preview.png, the picture GitHub
+                                                shows when the repository is shared
     python3 build.py --compare <file> <dir>     also compare each with the Apple font it is an
                                                 homage to, read from <file> (the originals are
                                                 not kept in this repository), and draw the two
@@ -95,22 +97,25 @@ def line(glyphs, text, height, space):
     return rows
 
 
+def write_png(path, canvas):
+    """Writes rows of 0 and 1 as a black-on-white PNG, one pixel each."""
+    raw = b"".join(b"\x00" + bytes(0 if p else 255 for p in row) for row in canvas)
+    def chunk(kind, data):
+        body = kind + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
+    head = struct.pack(">IIBBBBB", len(canvas[0]), len(canvas), 8, 0, 0, 0, 0)
+    open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", head) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
 def png(path, lines, scale=4, gap=6):
+    """Draws lines of text one under another, each pixel scale times over."""
     width = max(len(l[0]) for l in lines) + 8
     canvas = []
     for l in lines:
         for row in l:
             canvas.append([0] * 4 + row + [0] * (width - 4 - len(row)))
         canvas += [[0] * width] * gap
-    raw = b""
-    for row in canvas:
-        scan = b"\x00" + bytes(0 if p else 255 for p in row for _ in range(scale))
-        raw += scan * scale
-    def chunk(kind, data):
-        body = kind + data
-        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body))
-    head = struct.pack(">IIBBBBB", width * scale, len(canvas) * scale, 8, 0, 0, 0, 0)
-    open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", head) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+    write_png(path, [[p for p in row for _ in range(scale)] for row in canvas for _ in range(scale)])
 
 
 TEXTS = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "0123456789 !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~",
@@ -134,6 +139,31 @@ def specimen(fonts):
             text = name + ": The quick brown fox"
         lines.append(line(f["glyphs"], text, f["height"], f["space"]))
     png(os.path.join(HERE, "specimen.png"), lines)
+
+
+def social(fonts):
+    """Draws social-preview.png, the 1280 by 640 picture GitHub shows when the repository is
+    shared: the title in Windy, each other font's name in itself, and some pictures."""
+    page = [[0] * 1280 for _ in range(640)]
+    def row(items, baseline, gap):
+        """Centres a row of (font, text, scale) across the page, all on one baseline."""
+        drawn = [(line(fonts[f]["glyphs"], t, fonts[f]["height"], fonts[f]["space"]), fonts[f]["ascent"], k)
+                 for f, t, k in items]
+        x = (1280 - sum(len(r[0]) * k for r, _, k in drawn) - gap * (len(items) - 1)) // 2
+        for rows, ascent, k in drawn:
+            for y, r in enumerate(rows):
+                for dy in range(k):
+                    out = page[baseline - ascent * k + y * k + dy]
+                    for dx, p in enumerate(r):
+                        if p:
+                            out[x + dx * k:x + dx * k + k] = [1] * k
+            x += len(rows[0]) * k + gap
+    row([("Windy", "Retro Mac pixel fonts", 7)], 140, 0)
+    row([("Leman 12", "Thirteen bitmap fonts in homage to the 1984 Macintosh.", 3)], 220, 0)
+    row([("Leman", "Leman", 3), ("Riviera", "Riviera", 5), ("Hudson", "Hudson", 3), ("Sunset", "Sunset", 3)], 350, 36)
+    row([("Attica", "Attica", 4), ("Lagoon", "Lagoon", 4), ("Thames", "Thames", 4), ("Ransom", "Ransom", 4)], 465, 36)
+    row([("Nile", "abcdefg", 3), ("Bayou", "abcdefg", 3)], 575, 48)
+    write_png(os.path.join(HERE, "social-preview.png"), page)
 
 
 def build(source, apple_file, compare_dir):
@@ -170,7 +200,8 @@ def main():
         font = build(source, apple_file, compare_dir)
         fonts[font["name"]] = font
     specimen(fonts)
-    print("drew", os.path.join(HERE, "specimen.png"))
+    social(fonts)
+    print("drew", os.path.join(HERE, "specimen.png"), "and", os.path.join(HERE, "social-preview.png"))
 
 
 main()

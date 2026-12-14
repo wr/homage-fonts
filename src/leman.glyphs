@@ -1,5 +1,5 @@
 # Leman: a plain sans at display size, 27 rows high, baseline under row 20.
-# An homage to the 24-point "Geneva" font Apple shipped in 1984, redrawn by hand.
+# An homage to the 24-point "Geneva" font Apple shipped in 1984.
 #
 # glyph <character> <width>
 # <row> <pixels>            one row, "#" ink and "." paper
