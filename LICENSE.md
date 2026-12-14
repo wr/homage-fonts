@@ -1,8 +1,8 @@
 # The homage fonts: dedicated to the public domain (CC0 1.0)
 
 This notice covers everything in this repository: thirteen bitmap fonts (the files in
-`fonts/` named in the tables below), the sources they are built from (`src/*.glyphs`), and
-the build script `build.py`.
+`fonts/` named in the tables below, each also as a TrueType file of the same name ending in
+`.ttf`), the sources they are built from (`src/*.glyphs`), and the build script `build.py`.
 
 Each font is an homage to one of the bitmap fonts Apple shipped with the Macintosh in 1984.
 Every glyph is stored as rows of text in a `.glyphs` file. No font data was copied, converted
@@ -48,8 +48,8 @@ subject. Each source lists its subjects.
 
 ## Dedication
 
-To the extent possible under law, the Bannerama authors have waived all copyright and related
-or neighboring rights to their own work in these fonts, worldwide, under the CC0 1.0 Universal
+To the extent possible under law, the authors have waived all copyright and related or
+neighboring rights to their own work in these fonts, worldwide, under the CC0 1.0 Universal
 Public Domain Dedication. You may copy, change, distribute and use that work, including
 commercially, without asking permission. The fonts are offered as is, with no warranty of any
 kind.
